@@ -17,7 +17,6 @@ navigationCompose = "2.9.8"
 ktor = "3.5.2"
 hilt = "2.60.1"
 hiltNavigationCompose = "1.4.0"
-coreKtxVersion = "1.19.0"
 firebaseDatabase = "22.0.1"
 runtime = "1.12.0"
 vico = "3.2.1"
@@ -57,7 +56,6 @@ ktor-client-android = { group = "io.ktor", name = "ktor-client-android", version
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
 hilt-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "hilt" }
 hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtxVersion" }
 firebase-database = { group = "com.google.firebase", name = "firebase-database", version.ref = "firebaseDatabase" }
 androidx-runtime = { group = "androidx.compose.runtime", name = "runtime", version.ref = "runtime" }
 

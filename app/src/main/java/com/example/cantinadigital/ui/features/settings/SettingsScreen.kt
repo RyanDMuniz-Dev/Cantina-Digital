@@ -88,8 +88,6 @@ fun SettingsScreen(
             ) {
                 CircularProgressIndicator()
             }
-        } else {
-            // TODO: put Settings Content
         }
 
         if (showUiState) {
