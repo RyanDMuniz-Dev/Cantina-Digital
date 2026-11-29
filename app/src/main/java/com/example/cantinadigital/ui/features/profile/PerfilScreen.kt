@@ -42,6 +42,7 @@ class CodigoPerfil: ComponentActivity(){
 fun Tela(
     darkMode: Boolean,
     darkModeChange: (Boolean) -> Unit,
+    onCreditsClick: () -> Unit,
     modifier: Modifier = Modifier
 ){
     val blue = Color(0xFF78B2DC)
@@ -107,9 +108,7 @@ fun Tela(
 
         Row(){
             Button(
-                onClick = {
-
-                },
+                onClick = onCreditsClick,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = blue,
                     contentColor = black
@@ -160,17 +159,6 @@ fun DarkMode(
         Switch(
             checked = verification,
             onCheckedChange = backgroundDark
-        )
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun Preview(){
-    CantinaDigitalTheme{
-        Tela(
-            darkMode = false,
-            darkModeChange = {}
         )
     }
 }

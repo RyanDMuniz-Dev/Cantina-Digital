@@ -100,7 +100,10 @@ fun AppNavigation() {
                 }
 
                 composable(Screen.Main.route) {
-                    MainScreen()
+                    MainScreen(
+                        darkMode = darkMode,
+                        darkModeChange = { darkMode = it }
+                    )
                 }
             }
         }

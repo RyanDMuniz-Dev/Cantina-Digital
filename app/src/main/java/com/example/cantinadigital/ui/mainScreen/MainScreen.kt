@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -20,14 +21,19 @@ import com.example.cantinadigital.ui.features.dashboard.DashboardScreen
 import com.example.cantinadigital.ui.features.insights.InsightsScreen
 import com.example.cantinadigital.ui.features.logs.LogsScreen
 import com.example.cantinadigital.ui.features.orders.OrdersScreen
+import com.example.cantinadigital.ui.features.profile.CreditScreen
 import com.example.cantinadigital.ui.features.profile.Tela
 import com.example.cantinadigital.ui.features.stock.StockScreen
+import com.example.cantinadigital.ui.features.profile.CreditScreen
 
 const val ROUTE_LOGS = "logs"
 const val ROUTE_PROFILE = "profile"
+const val ROUTE_CREDITS = "credits"
 
 @Composable
 fun MainScreen(
+    darkMode: Boolean,
+    darkModeChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
 
@@ -138,7 +144,17 @@ fun MainScreen(
             }
 
             composable(ROUTE_PROFILE) {
-                Tela(false, {})
+                Tela(
+                    darkMode = darkMode,
+                    darkModeChange = darkModeChange,
+                    onCreditsClick = {
+                        navController.navigate(ROUTE_CREDITS)
+                    }
+                )
+            }
+
+            composable(ROUTE_CREDITS) {
+                CreditScreen()
             }
         }
 

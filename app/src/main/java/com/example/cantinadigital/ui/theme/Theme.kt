@@ -43,7 +43,7 @@ private val LightColorScheme = lightColorScheme( //modo claro cores
     onBackground = TextPrimary,
     onSurface = TextPrimary,*/
     onBackground = Color(0xFF000000), //Textos
-    onSurface = Color(0xFFD3C1F3),
+    onSurface = PrimaryBlueDark,
 
     error = Error,
 
