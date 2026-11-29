@@ -35,8 +35,6 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun CreditScreen(){
-    val red = Color(0xFFFF8080)
-    val black = Color(0xFF1E1C1C)
     Column(
         modifier = Modifier
             .fillMaxSize()
