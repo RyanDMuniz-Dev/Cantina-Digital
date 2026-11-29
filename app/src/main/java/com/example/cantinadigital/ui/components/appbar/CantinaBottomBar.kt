@@ -35,10 +35,12 @@ fun CantinaBottomBar(
                     onSelected(item)
                 },
                 icon = {
-                    Icon(
-                        imageVector = item.icon,
-                        contentDescription = item.title
-                    )
+                    item.icon?.let {
+                        Icon(
+                            imageVector = it,
+                            contentDescription = item.title
+                        )
+                    }
                 },
                 label = {
                     Text(text = item.title)

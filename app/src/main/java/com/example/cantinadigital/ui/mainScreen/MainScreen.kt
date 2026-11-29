@@ -20,6 +20,7 @@ import com.example.cantinadigital.ui.features.dashboard.DashboardScreen
 import com.example.cantinadigital.ui.features.insights.InsightsScreen
 import com.example.cantinadigital.ui.features.logs.LogsScreen
 import com.example.cantinadigital.ui.features.orders.OrdersScreen
+import com.example.cantinadigital.ui.features.settings.SettingsScreen
 import com.example.cantinadigital.ui.features.stock.StockScreen
 
 const val ROUTE_LOGS = "logs"
@@ -32,7 +33,6 @@ fun MainScreen(modifier: Modifier = Modifier) {
     val currentBackStackEntry = navController.currentBackStackEntryAsState()
     val currentRoute = currentBackStackEntry.value?.destination?.route
 
-    // Tenta encontrar o item selecionado. Se for a rota "logs", será null.
     val currentItem = NavigationItem.items.find { it.route == currentRoute }
 
     Scaffold(
@@ -48,19 +48,21 @@ fun MainScreen(modifier: Modifier = Modifier) {
                     }
                 },
                 onProfileClick = {
-
+                    if (currentRoute != NavigationItem.Settings.route) {
+                        navController.navigate(NavigationItem.Settings.route) {
+                            launchSingleTop = true
+                        }
+                    }
                 }
             )
         },
         bottomBar = {
-            // Exibe a BottomBar apenas se o item atual fizer parte do menu principal
             if (currentItem != null) {
                 CantinaBottomBar(
                     modifier = Modifier,
                     selected = currentItem,
                     onSelected = { item ->
                         navController.navigate(item.route) {
-                            // Volta até a rota inicial da navegação para não acumular pilhas
                             popUpTo(navController.graph.findStartDestination().id) {
                                 saveState = true
                             }
@@ -119,6 +121,10 @@ fun MainScreen(modifier: Modifier = Modifier) {
 
             composable(NavigationItem.Insights.route) {
                 InsightsScreen()
+            }
+
+            composable(NavigationItem.Settings.route) {
+//                SettingsScreen()
             }
 
             composable(ROUTE_LOGS) {
