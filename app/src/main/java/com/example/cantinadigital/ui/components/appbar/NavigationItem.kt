@@ -10,7 +10,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 sealed class NavigationItem (
     val title: String,
     val route: String,
-    val icon: ImageVector
+    val icon: ImageVector?
 ) {
     object Dashboard: NavigationItem(
         title = "Dashboard",
@@ -33,12 +33,19 @@ sealed class NavigationItem (
         Icons.Outlined.Analytics
     )
 
+    object Settings: NavigationItem(
+        title = "Configurações",
+        route = "settings",
+        icon = null
+    )
+
     companion object {
         val items = listOf(
             Dashboard,
             Orders,
             Stock,
-            Insights
+            Insights,
+            Settings
         )
     }
 }

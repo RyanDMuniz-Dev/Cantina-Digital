@@ -4,7 +4,6 @@ plugins {
     alias(libs.plugins.kotlin.serialization) // Necessário para o Supabase
     alias(libs.plugins.hilt)                 // Hilt
     alias(libs.plugins.ksp)
-//  alias(libs.plugins.kotlin.android)
 
     id("com.google.gms.google-services") // Necessário para o Firebase
 }
@@ -17,12 +16,8 @@ android {
         applicationId = "com.example.cantinadigital"
         minSdk = 24
         targetSdk = 35
-        // isso está dando uma cobrinha amarela
         versionCode = 1
         versionName = "1.0"
-
-//        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
     }
 
     buildTypes {

@@ -1,9 +1,9 @@
 [versions]
-agp = "9.3.1"
+agp = "9.5.3"
 firebaseBom = "34.17.0"
 kotlin = "2.4.10"
 kotlinxCoroutinesPlayServices = "1.11.0"
-ksp = "2.3.2"
+ksp = "2.3.6"
 coreKtx = "1.19.0"
 junit = "4.13.2"
 junitVersion = "1.3.0"
