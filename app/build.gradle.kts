@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.kotlin.serialization) // Necessário para o Supabase
     alias(libs.plugins.hilt)                 // Hilt
     alias(libs.plugins.ksp)
 
@@ -48,6 +47,7 @@ android {
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.datastore.preferences)
 
@@ -68,7 +68,6 @@ dependencies {
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
     implementation(libs.androidx.runtime)
-    implementation(libs.firebase.database)
 
     // Corrotinas para Firebase (.await())
     implementation(libs.kotlinx.coroutines.play.services)
@@ -77,8 +76,6 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.vico.compose)
     implementation(libs.vico.compose.m3)
-
-    implementation(libs.ktor.client.android)
 
     // Hilt (Injeção de Dependência)
     implementation(libs.hilt.android)

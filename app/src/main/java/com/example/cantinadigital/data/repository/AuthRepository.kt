@@ -10,6 +10,10 @@ class AuthRepository @Inject constructor(
     private val db: FirebaseFirestore
 ) {
 
+    /** True se já existe uma sessão ativa no Firebase Auth. */
+    val isLoggedIn: Boolean
+        get() = auth.currentUser != null
+
     /**
      * Função de Login (bifurcada com nome signIn para alinhar com o LoginScreenViewModel)
      */
@@ -61,20 +65,14 @@ class AuthRepository @Inject constructor(
             ?: return Result.failure(Exception("Nenhum usuário logado."))
 
         return try {
-            println("DEBUG UID: $uid")
-
             val snapshot = db
                 .collection("users")
                 .document(uid)
                 .get()
                 .await()
 
-            println("DEBUG USER EXISTS: ${snapshot.exists()}")
-            println("DEBUG USER DATA: ${snapshot.data}")
-
             Result.success(snapshot.data)
         } catch (e: Exception) {
-            println("DEBUG USER ERROR: ${e.message}")
             Result.failure(e)
         }
     }

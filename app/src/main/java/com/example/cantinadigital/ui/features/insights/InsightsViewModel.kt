@@ -1,5 +1,6 @@
 package com.example.cantinadigital.ui.features.insights
 
+import android.util.Log
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -575,7 +576,7 @@ class InsightsViewModel @Inject constructor(
 
             } catch (e: Exception) {
 
-                e.printStackTrace()
+                Log.e("InsightsViewModel", "Falha ao gerar ou compartilhar o relatório em PDF", e)
             } finally {
                 _uiState.update {
                     it.copy(isGeneratingReport = false)

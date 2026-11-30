@@ -16,6 +16,9 @@ class AuditLogRepository @Inject constructor (
 
     private val logPath: String = "audit_logs"
 
+    // Nome do campo no Firestore (veja @PropertyName em AuditLog.dateTime).
+    private val dateTimeField: String = "data_hora"
+
     suspend fun logAction(
         type: String,
         action: String,
@@ -37,9 +40,13 @@ class AuditLogRepository @Inject constructor (
 
     }
 
-    fun getLogs() : Flow<List<AuditLog>> = callbackFlow {
+    /**
+     * Escuta em tempo real apenas os [limit] logs mais recentes.
+     */
+    fun getRecentLogs(limit: Long = 5): Flow<List<AuditLog>> = callbackFlow {
         val listener = firestore.collection(logPath)
-            .orderBy("dateTime", Query.Direction.DESCENDING)
+            .orderBy(dateTimeField, Query.Direction.DESCENDING)
+            .limit(limit)
             .addSnapshotListener { snapshots, error ->
 
                 if (error != null) {
@@ -54,9 +61,13 @@ class AuditLogRepository @Inject constructor (
         awaitClose { listener.remove() }
     }
 
-    suspend fun getLogsOnce(): List<AuditLog> {
-        val snapshot = firestore.collection("audit_logs")
-            .orderBy("data_hora", Query.Direction.DESCENDING)
+    /**
+     * Busca única dos logs mais recentes (tela de Logs). Limitada a [limit] documentos.
+     */
+    suspend fun getLogsOnce(limit: Long = 200): List<AuditLog> {
+        val snapshot = firestore.collection(logPath)
+            .orderBy(dateTimeField, Query.Direction.DESCENDING)
+            .limit(limit)
             .get()
             .await()
         return snapshot.toObjects(AuditLog::class.java)

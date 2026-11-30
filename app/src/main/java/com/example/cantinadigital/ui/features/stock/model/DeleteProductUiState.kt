@@ -1,6 +1,6 @@
 package com.example.cantinadigital.ui.features.stock.model
 
-interface DeleteProductUiState {
+sealed interface DeleteProductUiState {
     object Idle    : DeleteProductUiState
     object Loading : DeleteProductUiState
     object Success : DeleteProductUiState

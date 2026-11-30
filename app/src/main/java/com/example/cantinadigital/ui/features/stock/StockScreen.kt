@@ -1,5 +1,6 @@
 package com.example.cantinadigital.ui.features.stock
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,7 +29,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -51,8 +51,8 @@ fun StockScreen(
     viewModel: StockViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
-    val products by viewModel.products.collectAsState()
-    val addProductState by viewModel.addProductState.collectAsState()
+    val products by viewModel.products.collectAsStateWithLifecycle()
+    val addProductState by viewModel.addProductState.collectAsStateWithLifecycle()
 
     var showAddBottomSheet by remember { mutableStateOf(false) }
     var productToEdit by remember { mutableStateOf<Product?>(null) }

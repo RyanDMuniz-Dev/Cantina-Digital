@@ -3,18 +3,12 @@ package com.example.cantinadigital.ui.navigation
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.cantinadigital.data.remote.FirebaseProvider
 import com.example.cantinadigital.ui.features.login.LoginScreen
 import com.example.cantinadigital.ui.features.signup.SignUpScreen
 import com.example.cantinadigital.ui.mainScreen.MainScreen
@@ -39,17 +33,8 @@ fun AppNavigation() {
         .collectAsStateWithLifecycle()
         .value
 
-    var startDestination by remember { mutableStateOf(Screen.SignUp.route) }
-    var isCheckingSection by remember { mutableStateOf(true) }
-
-    LaunchedEffect(Unit) {
-        // Verifica se há um usuário logado no Firebase Auth
-        val currentUser = FirebaseProvider.auth.currentUser
-        startDestination = if (currentUser != null) Screen.Main.route else Screen.SignUp.route
-        isCheckingSection = false
-    }
-
-    if (isCheckingSection) return
+    val sessionViewModel: SessionViewModel = hiltViewModel()
+    val startDestination = sessionViewModel.startDestination
 
     CantinaDigitalTheme(themeMode = themeMode) {
         NavHost(

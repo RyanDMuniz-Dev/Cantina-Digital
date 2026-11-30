@@ -1,5 +1,6 @@
 package com.example.cantinadigital.ui.features.insights
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,7 +25,6 @@ import androidx.compose.material3.SecondaryTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -53,11 +53,11 @@ fun InsightsScreen(
 
     val context = LocalContext.current
 
-    val uiState by viewModel.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var showAddTransactionDialog by remember { mutableStateOf(false) }
     var selectPayoutForConfirmation by remember { mutableStateOf<SellerPayoutSummary?>(null) }
 
-    val employeeInfo by viewModel.employeeInfo.collectAsState()
+    val employeeInfo by viewModel.employeeInfo.collectAsStateWithLifecycle()
 
     var selectedTabIndex by remember { mutableIntStateOf(0) }
     val tabs = listOf("A confirmar", "Repassados")
