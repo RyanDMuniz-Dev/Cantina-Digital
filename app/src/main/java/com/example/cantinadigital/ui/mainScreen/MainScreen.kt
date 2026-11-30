@@ -1,9 +1,13 @@
+
 package com.example.cantinadigital.ui.mainScreen
 
 import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -13,6 +17,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.cantinadigital.data.model.ThemeMode
 import com.example.cantinadigital.ui.components.appbar.CantinaBottomBar
 import com.example.cantinadigital.ui.components.appbar.CantinaTopBar
 import com.example.cantinadigital.ui.components.appbar.NavigationItem
@@ -23,17 +28,22 @@ import com.example.cantinadigital.ui.features.orders.OrdersScreen
 import com.example.cantinadigital.ui.features.settings.SettingsScreen
 import com.example.cantinadigital.ui.features.stock.StockScreen
 
-const val ROUTE_LOGS = "logs"
-
 @Composable
-fun MainScreen(modifier: Modifier = Modifier) {
+fun MainScreen(
+    modifier: Modifier = Modifier,
+    themeMode: ThemeMode,
+    onThemeModeChange: (ThemeMode) -> Unit,
+    onLogout: () -> Unit
+) {
 
     val navController = rememberNavController()
 
     val currentBackStackEntry = navController.currentBackStackEntryAsState()
     val currentRoute = currentBackStackEntry.value?.destination?.route
 
-    val currentItem = NavigationItem.items.find { it.route == currentRoute }
+    val currentItem = NavigationItem.items.find {
+        it.route == currentRoute
+    }
 
     Scaffold(
         modifier = modifier,
@@ -41,8 +51,8 @@ fun MainScreen(modifier: Modifier = Modifier) {
             CantinaTopBar(
                 modifier = Modifier,
                 onNotificationClick = {
-                    if (currentRoute != ROUTE_LOGS) {
-                        navController.navigate(ROUTE_LOGS) {
+                    if (currentRoute != NavigationItem.Logs.route) {
+                        navController.navigate(NavigationItem.Logs.route) {
                             launchSingleTop = true
                         }
                     }
@@ -57,20 +67,39 @@ fun MainScreen(modifier: Modifier = Modifier) {
             )
         },
         bottomBar = {
-            if (currentItem != null) {
-                CantinaBottomBar(
-                    modifier = Modifier,
-                    selected = currentItem,
-                    onSelected = { item ->
-                        navController.navigate(item.route) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    }
+            AnimatedVisibility (
+                visible = currentRoute in setOf(
+                    NavigationItem.Dashboard.route,
+                    NavigationItem.Orders.route,
+                    NavigationItem.Stock.route,
+                    NavigationItem.Insights.route
+                ),
+                enter = slideInVertically(
+                    animationSpec = tween(250)
+                ) { height -> height } + fadeIn(
+                    animationSpec = tween(180)
+                ),
+                exit = slideOutVertically(
+                    animationSpec = tween(250)
+                ) { height -> height } + fadeOut(
+                    animationSpec = tween(180)
                 )
+            ) {
+                if (currentItem != null) {
+                    CantinaBottomBar(
+                        modifier = Modifier,
+                        selected = currentItem,
+                        onSelected = { item ->
+                            navController.navigate(item.route) {
+                                popUpTo(navController.graph.findStartDestination().id) {
+                                    saveState = true
+                                }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        }
+                    )
+                }
             }
         }
     ) { innerPadding ->
@@ -85,14 +114,12 @@ fun MainScreen(modifier: Modifier = Modifier) {
                     animationSpec = tween(300)
                 ) + fadeIn(animationSpec = tween(300))
             },
-            // Animação para sair da tela atual
             exitTransition = {
                 slideOutOfContainer(
                     towards = AnimatedContentTransitionScope.SlideDirection.Left,
                     animationSpec = tween(300)
                 ) + fadeOut(animationSpec = tween(300))
             },
-            // Animação ao pressionar "Voltar"
             popEnterTransition = {
                 slideIntoContainer(
                     towards = AnimatedContentTransitionScope.SlideDirection.Right,
@@ -124,27 +151,23 @@ fun MainScreen(modifier: Modifier = Modifier) {
             }
 
             composable(NavigationItem.Settings.route) {
-//                SettingsScreen()
-            }
-
-            composable(ROUTE_LOGS) {
-                LogsScreen(
+                SettingsScreen(
+                    themeMode = themeMode,
+                    onThemeModeChange = onThemeModeChange,
+                    onLogout = onLogout,
                     onBackClick = {
                         navController.popBackStack()
                     }
                 )
             }
 
+            composable(NavigationItem.Logs.route) {
+                LogsScreen(
+                    onBackClick = {
+                        navController.popBackStack()
+                    }
+                )
+            }
         }
-
     }
-
 }
-
-//@Preview
-//@Composable
-//private fun MainScreenPreview() {
-//    CantinaDigitalTheme {
-//        MainScreen()
-//    }
-//}

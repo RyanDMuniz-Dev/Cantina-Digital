@@ -29,7 +29,6 @@ import com.example.cantinadigital.ui.components.sections.TopProductsSection
 import java.text.NumberFormat
 import java.util.Locale
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DashboardScreen(
     viewModel: DashboardViewModel = hiltViewModel()

@@ -211,10 +211,10 @@ A pasta `app` contém o módulo principal da aplicação Android, enquanto `grad
 
 O Cantina Digital é desenvolvido de forma colaborativa.
 
-| Desenvolvedor | GitHub |
-|:---|:---|
-| Ryan Dias Muniz | [@RyanDMuniz-Dev](https://github.com/RyanDMuniz-Dev) |
-| Segundo desenvolvedor | [@USUARIO_DO_COLABORADOR](https://github.com/USUARIO_DO_COLABORADOR) |
+| Desenvolvedor          | GitHub                                                 |
+|:-----------------------|:-------------------------------------------------------|
+| Ryan Dias Muniz        | [@RyanDMuniz-Dev](https://github.com/RyanDMuniz-Dev)   |
+| Lucas Batista Caldeira | [@Lucas-Batista-C](https://github.com/Lucas-Batista-C) |
 
 Agradecemos a todos que contribuíram para o desenvolvimento e aprimoramento do projeto.
 

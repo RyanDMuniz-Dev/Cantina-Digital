@@ -33,6 +33,12 @@ sealed class NavigationItem (
         Icons.Outlined.Analytics
     )
 
+    object Logs: NavigationItem(
+        title = "Histórico",
+        route = "logs",
+        icon = null
+    )
+
     object Settings: NavigationItem(
         title = "Configurações",
         route = "settings",
@@ -45,6 +51,7 @@ sealed class NavigationItem (
             Orders,
             Stock,
             Insights,
+            Logs,
             Settings
         )
     }

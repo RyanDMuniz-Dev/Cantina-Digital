@@ -8,13 +8,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.cantinadigital.data.model.ThemeMode
 import com.example.cantinadigital.ui.theme.CantinaDigitalTheme
 
 @Preview(showSystemUi = true)
 @Composable
 private fun BottomTopBarPreview() {
     CantinaDigitalTheme (
-        darkTheme = true
+        themeMode = ThemeMode.LIGHT
     ) {
         Scaffold(
             topBar = {
