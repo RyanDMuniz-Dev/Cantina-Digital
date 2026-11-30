@@ -58,10 +58,6 @@ fun SalesChart(
         formatChartCurrency(value)
     }
 
-    println(
-        "SALES CHART -> period=$period, dataSize=${data.size}"
-    )
-
     CartesianChartHost(
         chart = rememberCartesianChart(
             rememberLineCartesianLayer(

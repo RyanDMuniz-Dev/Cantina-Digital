@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.kotlin.serialization) // Necessário para o Supabase
     alias(libs.plugins.hilt)                 // Hilt
     alias(libs.plugins.ksp)
 
@@ -22,7 +21,8 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -48,7 +48,9 @@ android {
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.datastore.preferences)
 
     // Compose BOM para o app
     implementation(platform(libs.androidx.compose.bom))
@@ -67,7 +69,6 @@ dependencies {
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
     implementation(libs.androidx.runtime)
-    implementation(libs.firebase.database)
 
     // Corrotinas para Firebase (.await())
     implementation(libs.kotlinx.coroutines.play.services)
@@ -77,12 +78,11 @@ dependencies {
     implementation(libs.vico.compose)
     implementation(libs.vico.compose.m3)
 
-    implementation(libs.ktor.client.android)
-
     // Hilt (Injeção de Dependência)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     implementation(libs.hilt.navigation.compose)
+
 
 //    Testes
     testImplementation(libs.junit)

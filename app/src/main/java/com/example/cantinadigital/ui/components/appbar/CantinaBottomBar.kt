@@ -8,6 +8,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.cantinadigital.data.model.ThemeMode
 import com.example.cantinadigital.ui.theme.CantinaDigitalTheme
 
 @Composable
@@ -55,12 +56,11 @@ fun CantinaBottomBar(
 @Composable
 private fun CantinaBottomBarPreview() {
     CantinaDigitalTheme(
-        darkTheme = false
+        themeMode = ThemeMode.LIGHT
     ) {
         CantinaBottomBar(
-            selected = NavigationItem.Orders
-        ) {
-            
-        }
+            selected = NavigationItem.Orders,
+            onSelected = {}
+        )
     }
 }

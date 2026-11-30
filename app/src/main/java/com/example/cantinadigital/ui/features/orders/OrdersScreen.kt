@@ -1,5 +1,6 @@
 package com.example.cantinadigital.ui.features.orders
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,7 +23,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -47,11 +47,11 @@ fun OrdersScreen(
 ) {
 
     val context = LocalContext.current
-    val products by viewModel.filteredProducts.collectAsState()
-    val searchQuery by viewModel.searchQuery.collectAsState()
-    val cartItems by viewModel.cartItems.collectAsState()
-    val recentOrders by viewModel.recentOrders.collectAsState()
-    val uiState by viewModel.uiState.collectAsState()
+    val products by viewModel.filteredProducts.collectAsStateWithLifecycle()
+    val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
+    val cartItems by viewModel.cartItems.collectAsStateWithLifecycle()
+    val recentOrders by viewModel.recentOrders.collectAsStateWithLifecycle()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     var showCreateOrderDialog by remember { mutableStateOf(false) }
     var showConfirmPaymentDialog by remember { mutableStateOf(false) }
@@ -147,7 +147,7 @@ fun OrdersScreen(
                             )
                         }
 
-                        items(ordersInGroup) { order ->
+                        items(ordersInGroup, key = { it.id }) { order ->
                             OrderItemCard(
                                 order = order,
                                 onDeleteOrder = { orderToDelete ->

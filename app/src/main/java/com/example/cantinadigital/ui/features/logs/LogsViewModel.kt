@@ -30,10 +30,8 @@ class LogsViewModel @Inject constructor (
             runCatching {
                 auditLogRepository.getLogsOnce()
             }.onSuccess { list ->
-                println("LOGS_DEBUG: Sucesso! Foram encontrados ${list.size} logs.")
                 _uiState.update { it.copy(logs = list, isLoading = false) }
             }.onFailure { exception ->
-                println("LOGS_DEBUG: Erro ao buscar logs: ${exception.message}")
                 _uiState.update {
                     it.copy(
                         isLoading = false,

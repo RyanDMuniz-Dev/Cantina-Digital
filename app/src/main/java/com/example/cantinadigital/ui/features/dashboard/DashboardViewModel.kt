@@ -1,5 +1,8 @@
 package com.example.cantinadigital.ui.features.dashboard
 
+import android.util.Log
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.catch
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.cantinadigital.data.model.AuditLog
@@ -9,7 +12,6 @@ import com.example.cantinadigital.data.model.Product
 import com.example.cantinadigital.data.repository.AuditLogRepository
 import com.example.cantinadigital.data.repository.FinancialRepository
 import com.example.cantinadigital.data.repository.OrderRepository
-import com.example.cantinadigital.data.repository.PayoutRepository
 import com.example.cantinadigital.data.repository.ProductRepository
 import com.example.cantinadigital.ui.features.dashboard.model.DailySalesSummary
 import com.example.cantinadigital.ui.features.dashboard.model.DashboardPeriod
@@ -31,12 +33,12 @@ class DashboardViewModel @Inject constructor(
     private val orderRepository: OrderRepository,
     private val productRepository: ProductRepository,
     private val financialRepository: FinancialRepository,
-    private val payoutRepository: PayoutRepository,
     private val auditLogRepository: AuditLogRepository
 ) : ViewModel() {
 
     companion object {
         private const val LOW_STOCK_THRESHOLD = 5
+        private const val RECENT_LOGS_LIMIT = 5L
     }
 
     private val _uiState = MutableStateFlow(DashboardUiState())
@@ -59,9 +61,8 @@ class DashboardViewModel @Inject constructor(
                 orderRepository.getOrderFlow(),
                 productRepository.getProductFlow(),
                 financialRepository.getTransactions(),
-                payoutRepository.getPayouts(),
-                auditLogRepository.getLogs()
-            ) { orders, products, transactions, _, logs ->
+                auditLogRepository.getRecentLogs(RECENT_LOGS_LIMIT)
+            ) { orders, products, transactions, logs ->
 
                 DashboardRawData(
                     orders = orders,
@@ -234,12 +235,8 @@ class DashboardViewModel @Inject constructor(
                 // LOGS GLOBAIS
                 // ---------------------------------------------------------
 
-                val recentLogs =
-                    data.logs
-                        .sortedByDescending {
-                            it.dateTime
-                        }
-                        .take(5)
+                // A query já devolve os logs mais recentes, em ordem decrescente.
+                val recentLogs = data.logs
 
                 // ---------------------------------------------------------
                 // UI STATE
@@ -268,6 +265,14 @@ class DashboardViewModel @Inject constructor(
                     isLoading = false
                 )
 
+            }.catch { throwable ->
+                Log.e("DashboardViewModel", "Falha ao carregar os dados do dashboard", throwable)
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        error = throwable.localizedMessage ?: "Erro ao carregar o dashboard"
+                    )
+                }
             }.collect { state ->
                 _uiState.value = state
             }

@@ -1,5 +1,6 @@
 package com.example.cantinadigital.data.repository
 
+import android.util.Log
 import com.example.cantinadigital.data.model.Payout
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
@@ -180,7 +181,7 @@ class PayoutRepository @Inject constructor(
 
         } catch (e: Exception) {
 
-            e.printStackTrace()
+            Log.e("PayoutRepository", "Falha ao registrar o repasse", e)
 
             Result.failure(e)
         }

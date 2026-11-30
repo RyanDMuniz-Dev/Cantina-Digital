@@ -5,7 +5,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.example.cantinadigital.ui.navigation.AppNavigation
-import com.example.cantinadigital.ui.theme.CantinaDigitalTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -14,11 +13,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            CantinaDigitalTheme {
-
-                AppNavigation()
-
-            }
+            AppNavigation()
         }
     }
 }

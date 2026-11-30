@@ -1,5 +1,6 @@
 package com.example.cantinadigital.data.repository
 
+import android.util.Log
 import com.example.cantinadigital.data.model.FinancialTransaction
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.FirebaseFirestore
@@ -46,7 +47,7 @@ class FinancialRepository @Inject constructor(
             docRef.set(transactionWithDetails).await()
             true
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.e("FinancialRepository", "Falha ao registrar a transação financeira", e)
             false
         }
     }

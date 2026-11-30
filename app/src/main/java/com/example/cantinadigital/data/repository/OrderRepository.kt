@@ -1,5 +1,6 @@
 package com.example.cantinadigital.data.repository
 
+import android.util.Log
 import com.example.cantinadigital.data.model.Order
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.FirebaseFirestore
@@ -16,6 +17,10 @@ class OrderRepository @Inject constructor(
 
     private val ordersPath: String = "pedidos"
     private val productsPath: String = "produtos"
+
+    private companion object {
+        const val TAG = "OrderRepository"
+    }
 
     fun getOrderFlow(): Flow<List<Order>> = callbackFlow {
         val listener = firestore.collection(ordersPath)
@@ -73,33 +78,50 @@ class OrderRepository @Inject constructor(
 
             true
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.e(TAG, "Falha ao criar o pedido", e)
             false
         }
     }
 
     suspend fun deleteOrder(order: Order): Boolean {
-        return try {
-            firestore.collection(ordersPath).document(order.id).delete().await()
+        if (order.id.isBlank()) return false
 
-            // Devolve o estoque de cada item
-            for (item in order.items) {
-                if (item.productId.isNotBlank()) {
-                    val productRef = firestore.collection(productsPath).document(item.productId)
-                    firestore.runTransaction { transaction ->
+        return try {
+            // Uma única transação: o pedido só some se o estoque for devolvido junto.
+            firestore.runTransaction { transaction ->
+                val orderRef = firestore.collection(ordersPath).document(order.id)
+
+                // 1º PASSO: todas as leituras (estoque atual de cada produto do pedido).
+                // Agrupa por produto para não ler/atualizar o mesmo documento duas vezes.
+                val stockUpdates = order.items
+                    .filter { it.productId.isNotBlank() }
+                    .groupBy { it.productId }
+                    .mapNotNull { (productId, items) ->
+                        val productRef = firestore.collection(productsPath).document(productId)
                         val snapshot = transaction.get(productRef)
+
                         if (snapshot.exists()) {
                             val currentStock = snapshot.getLong("quantidade")
                                 ?: snapshot.getLong("quantidadeEstoque")
                                 ?: 0L
-                            transaction.update(productRef, "quantidade", currentStock + item.amount)
+                            productRef to (currentStock + items.sumOf { it.amount })
+                        } else {
+                            null
                         }
-                    }.await()
+                    }
+
+                // 2º PASSO: todas as escritas (estoque devolvido + pedido apagado).
+                for ((productRef, newStock) in stockUpdates) {
+                    transaction.update(productRef, "quantidade", newStock)
                 }
-            }
+                transaction.delete(orderRef)
+
+                null
+            }.await()
+
             true
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.e(TAG, "Falha ao excluir o pedido ${order.id}", e)
             false
         }
     }
